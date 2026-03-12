@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "creation": "2025-08-11 12:06:10.742510",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "leave_section",
+  "application_date",
+  "leave_application_section",
+  "employee_id",
+  "department",
+  "column_break_beyu",
+  "name1",
+  "designation",
+  "section_break_scmu",
+  "start_date_of_leave",
+  "end_date_of_leave",
+  "column_break_yucv",
+  "leave_type",
+  "total_number_of_days",
+  "approval_details_section",
+  "approval_status",
+  "approver_details",
+  "comments_or_remarks",
+  "reason_for_leave",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fetch_from": "employee_id.employee_name",
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "length": 255,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee_id.department",
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Department",
+   "length": 255,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "employee_id.designation",
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Designation",
+   "length": 50,
+   "options": "Designation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "leave_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Leave Type",
+   "length": 50,
+   "options": "Casual Leave\nSick Leave\nEarned Leave\nMaternity Leave\nPaternity Leave\nBereavement Leave\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date_of_leave",
+   "fieldtype": "Date",
+   "label": "Start Date of Leave",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date_of_leave",
+   "fieldtype": "Date",
+   "label": "End Date of Leave",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reason_for_leave",
+   "fieldtype": "Long Text",
+   "label": "Reason for Leave",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Read Only",
+   "label": "Approval Status",
+   "length": 15,
+   "options": "Approved\nPending\nReject"
+  },
+  {
+   "fieldname": "approver_details",
+   "fieldtype": "Data",
+   "label": "Approver Details",
+   "length": 50
+  },
+  {
+   "fieldname": "comments_or_remarks",
+   "fieldtype": "Data",
+   "label": "Comments or Remarks"
+  },
+  {
+   "fieldname": "application_date",
+   "fieldtype": "Date",
+   "label": "Application Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "leave_application_section",
+   "fieldtype": "Section Break",
+   "label": "Employee Information"
+  },
+  {
+   "fieldname": "total_number_of_days",
+   "fieldtype": "Data",
+   "label": "Total Days of Leave",
+   "length": 3
+  },
+  {
+   "fieldname": "employee_id",
+   "fieldtype": "Link",
+   "label": "Employee ID",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_scmu",
+   "fieldtype": "Section Break",
+   "label": "Leave Details"
+  },
+  {
+   "fieldname": "approval_details_section",
+   "fieldtype": "Section Break",
+   "label": "Approval Details"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Leave Application Test-1",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "column_break_beyu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_yucv",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leave_section",
+   "fieldtype": "Section Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-09-13 15:05:51.059981",
+ "modified_by": "Administrator",
+ "module": "Silverlining",
+ "name": "Leave Application Test-1",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

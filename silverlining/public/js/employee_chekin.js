@@ -1,0 +1,31 @@
+// Copyright (c) 2019, Frappe Technologies Pvt. Ltd. and contributors
+// For license information, please see license.txt
+
+frappe.ui.form.on('Employee Checkin', {
+	setup: (frm) => {
+		if(!frm.doc.time) {
+			frm.set_value("time", frappe.datetime.now_datetime());
+		}
+		frappe.call({
+			method: "silverlining.custom_nepali_date.get_converted_date",
+			args: {
+				date: frm.doc.time
+			},
+			callback: function (resp) {
+				if (resp.message) {
+					cur_frm.set_value("time_nepal", resp.message)
+				}
+			}
+		})
+	},
+	onload: function(listview) {
+		listview.page.add_menu_item(__("Add Checkins"), function() {
+			frappe.call({
+				method:'silverlining.custom python.checkins.create_employee_checkin',
+				callback: function() {
+					listview.refresh();
+				}
+			});
+		});
+	}
+});
